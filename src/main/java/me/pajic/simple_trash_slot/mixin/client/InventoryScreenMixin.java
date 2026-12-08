@@ -8,7 +8,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.renderer.RenderPipelines;
+//? if >26.3 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -31,7 +35,9 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
     )
     private void renderTrashSlot(
             GuiGraphicsExtractor graphics,
-            int mouseX, int mouseY, float a,
+            //? if <=26.3 {
+            /*int mouseX, int mouseY, float a,
+            *///?}
             CallbackInfo ci,
             @Local(name = "xo") int xo,
             @Local(name = "yo") int yo
@@ -39,7 +45,11 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
 		if (menu.getSlot(STSUtil.slotId).isActive()){
 		    SlotPosition pos = STSConfig.CONFIG.pos();
 			graphics.blitSprite(
-					RenderPipelines.GUI_TEXTURED,
+					//? if >26.3 {
+					GuiPipeline.TEXTURED,
+					//?} else {
+					/*RenderPipelines.GUI_TEXTURED,
+					*///?}
 					Identifier.withDefaultNamespace("container/slot"),
 					xo + pos.x, yo + pos.y,
 					18, 18
